@@ -244,18 +244,5 @@ Essential:
 | `spotify-patch.sh` | applies both fixes, backs up, restores |
 | `README.md` | this file |
 
-Superseded — kept only for diagnosis, safe to delete (`spotify-patch.sh` covers both
-fixes):
-
-| File | Purpose |
-|---|---|
-| `spotify-search-patch.sh` | search fix alone |
-| `spotify-nag-patch.sh` | modal fix alone |
-| `spotify-search-probe.sh` | capture search network traffic |
-| `spotify-nag-probe.sh` | capture launch/modals |
-| `spotify-nag-hunt.sh` | full launch trace (`--live` → `live.txt`) |
-| `spotify-find-os-nag.sh` | locate the deprecation modal's source |
-| `spotify-search-diag.sh` | earlier search diagnostics |
-
 `*.tbz`, `xpui.spa*` and `*.used` are ignored by git — they are large, and the backups
 are yours, not source.
