@@ -6,12 +6,14 @@
 # .sh would open in a text editor instead), which is what gives the script a
 # window to print into and a prompt you can answer.
 #
-# It is self-contained on purpose: the whole workflow needs three files, all in
-# one folder, and nothing else:
+# It is self-contained on purpose: clone or unzip this folder and double-click.
+# It needs only this file and the patch beside it:
 #
-#     1. the Spotify 1.2.37.701 archive            (e.g. Spotify.tbz)
-#     2. this file                                  (spotify-install.command)
-#     3. the patch                                  (spotify-patch.sh)
+#     1. this file                                  (spotify-install.command)
+#     2. the patch                                  (spotify-patch.sh)
+#
+# The Spotify 1.2.37.701 archive (e.g. Spotify.tbz) is used if one is already in
+# this folder or in ~/Downloads; otherwise it is downloaded (see ARCHIVE_URL).
 #
 # What it does: unpacks the .tbz into a temporary staging directory, finds the
 # "Contents" folder inside it (at the top level, or nested in Spotify/ or

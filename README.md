@@ -28,53 +28,54 @@ failed run is safe, not half-applied.
 
 ---
 
-## Quick start (three files)
+## Quick start
 
-Put these in **one folder**:
+Grab this folder, double-click the installer, follow the prompts. Nothing else to
+prepare: the installer downloads the 130 MB Spotify archive itself.
 
-```
-Spotify.tbz                 the Spotify 1.2.37.701 Intel archive
-spotify-install.command     the installer
-spotify-patch.sh            the patch
+Get the files by cloning, or with GitHub's **Code → Download ZIP**:
+
+```bash
+git clone git@github.com:austin-r-brown/Spotalina.git
+cd Spotalina
+open .
 ```
 
 Then:
 
 1. **Quit Spotify.**
 2. **Double-click `spotify-install.command`.** Finder runs it in Terminal.
-3. Answer `y` when it asks whether to run the patch.
-4. Reopen Spotify.
+3. Answer `y` to download the archive if asked — it saves `Spotify 1.2.37.701.tbz`
+   next to the script, about 130 MB, once.
+4. Answer `y` when it asks whether to run the patch.
+5. Reopen Spotify.
 
-That is the whole workflow. The installer needs nothing else: it unpacks the archive to
-a temporary directory, finds `Contents` (top level, or nested in `Spotify/` /
-`Spotify.app/`), builds `/Applications/Spotify.app`, clears the quarantine flag, prints
-the version and architecture, and offers to patch what it just built.
+The installer unpacks the archive to a temporary directory, finds `Contents` (top level,
+or nested in `Spotify/` / `Spotify.app/`), builds `/Applications/Spotify.app`, clears
+the quarantine flag, reports the version and architecture, and runs the patch against
+the bundle it just built. Your existing install is moved aside, never deleted.
 
-If double-clicking does nothing, macOS may be blocking the file. Either right-click →
-**Open**, or run it once:
+If double-clicking does nothing, macOS is blocking the file — ZIP downloads arrive
+quarantined. Either right-click → **Open**, or run it once:
 
 ```bash
 chmod +x spotify-install.command spotify-patch.sh
 xattr -d com.apple.quarantine spotify-install.command 2>/dev/null
 ```
 
-### Where the archive comes from
+### If you already have the archive
 
-The archive is 130.5 MB (136,794,893 bytes) — over GitHub's hard 100 MB per-file
-limit — and it is not ours to redistribute, so it is **not** in this repo. Get it from:
+Nothing to do differently — drop the `.tbz` beside `spotify-install.command`, or leave
+it in `~/Downloads`, and the installer uses it instead of downloading. To point it at a
+specific file:
 
+```bash
+./spotify-install.command ~/Downloads/my-spotify.tbz
 ```
-https://loadspot.amd64fox1.workers.dev/download/spotify-autoupdate-1.2.37.701.ge66eb7bc-x86_64.tbz
-```
-
-Drop it beside `spotify-install.command`, or just run the installer with no archive
-present and answer `y` — it downloads the build to that URL itself, writes it next to
-the script as `Spotify 1.2.37.701.tbz`, and continues. A failed or partial download is
-discarded rather than left as a broken archive.
 
 ### Already have Spotify 1.2.37.701 installed?
 
-Skip the installer — patch in place:
+Skip the installer — patch the app you have:
 
 ```bash
 ./spotify-patch.sh
@@ -82,6 +83,20 @@ Skip the installer — patch in place:
 
 It still works if you already ran one of the older single-purpose scripts; every edit is
 detected before it is applied, so re-running is safe.
+
+### Where the archive comes from
+
+The installer fetches it from:
+
+```
+https://loadspot.amd64fox1.workers.dev/download/spotify-autoupdate-1.2.37.701.ge66eb7bc-x86_64.tbz
+```
+
+You only need that URL if you want the file by hand (offline install, or slow
+connection). It is 130.5 MB (136,794,893 bytes) — over GitHub's hard 100 MB per-file
+limit, and not ours to redistribute — which is why the archive is fetched at install
+time instead of being committed here. A failed or partial download is discarded rather
+than left behind as a broken archive.
 
 ---
 
