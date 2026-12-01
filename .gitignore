@@ -1,0 +1,26 @@
+# Spotalina - things that must never be committed.
+#
+# The installer downloads the Spotify 1.2.37.701 archive on demand (see
+# ARCHIVE_URL in spotify-install.command). It is 130.5 MB, over GitHub's hard
+# 100 MB per-file limit, and not ours to redistribute.
+*.tbz
+*.tbz2
+*.tar.bz2
+*.zip
+*.part
+
+# Builds and backups: the installer assembles a bundle, the patch renames the
+# original archive in place next to itself and leaves .used markers behind.
+Spotify.app/
+Spotify.app.bak-*
+xpui.spa
+xpui.spa.orig-*
+*.used
+
+# Probe output from spotify-nag-hunt.sh / spotify-nag-probe.sh.
+live.txt
+static.txt
+
+# macOS / Finder noise.
+.DS_Store
+._*
